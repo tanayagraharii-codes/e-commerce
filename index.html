@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Mobile Phones & Gadgets</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        :root { --primary: #007bff; --text: #333; }
+        body { line-height: 1.6; color: var(--text); }
+        
+        header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        
+        .hero { text-align: center; padding: 4rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .btn { background: var(--primary); color: white; padding: 1rem 2rem; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 1rem; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .product-card { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        .product-info { padding: 1.5rem; }
+        .product-info h3 { margin-bottom: 0.5rem; }
+        .price { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .add-to-cart { width: 100%; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 1rem; }
+        
+        footer { text-align: center; padding: 2rem; background: #f8f9fa; margin-top: 3rem; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; flex-direction: column; padding: 1rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .nav-links.show { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">TechStore</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+            <button class="menu-toggle">☰</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Latest Mobile Phones & Tech</h1>
+        <p>Discover top smartphones, laptops, and gadgets at unbeatable prices.</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </section>
+
+    <section id="products" class="product-grid">
+        <!-- Products loaded dynamically by JS -->
+    </section>
+
+    <footer>
+        <p>&copy; 2025 TechStore. Built for mobile-first shopping. Perfect for dropshipping tech products.</p>
+    </footer>
+
+    <script>
+        // Sample tech products - add your real products here
+        const products = [
+            { id: 1, name: 'iPhone 16 Pro', price: 999, image: 'iphone copy.jpeg' },
+            { id: 2, name: 'Samsung Galaxy S25', price: 899, image: 'samsung.jpg' },
+            { id: 3, name: 'MacBook Air M3', price: 1299, image: 'macbook.webp' },
+            { id: 4, name: 'OnePlus 13', price: 799, image: 'iplus 13.jpeg' },
+            { id: 5, name: 'Google Pixel 9', price: 899, image: 'pixel 9.jpeg' },
+            { id: 6, name: 'AirPods Pro 3', price: 249, image: 'bud1.jpeg' },
+            { id: 7, name: 'iPad Pro M4', price: 1099, image: 'i pad.jpeg' },
+            { id: 8, name: 'sony',price:2000,image:'sony.jpeg' },
+        ];
+
+        let cart = [];
+
+        // Load products into grid
+        function loadProducts() {
+            const grid = document.getElementById('products');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="price">$${product.price}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart functionality
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartCount();
+            alert(`${product.name} added to cart! (${cart.length} items)`);
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                document.querySelector('.nav-links').classList.remove('show');
+            });
+        });
+
+        // Initialize site
+        loadProducts();
+        updateCartCount();
+    </script>
+</body>
+</html>
